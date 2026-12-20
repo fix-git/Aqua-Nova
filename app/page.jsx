@@ -1,3 +1,4 @@
+import RepairFilm from "./components/RepairFilm";
 import { GuideButton } from "./guide";
 import { Box, Wrench } from "lucide-react";
 import { ShimmerButton, BlurText } from "./ui";
@@ -39,6 +40,7 @@ export default function Home() {
       <div className="wrap">
         <GalleryLinks />
       </div>
+      <RepairFilm />
       <section className="wrap section">
         <h2>حلول المياه والتكييف</h2>
         <Cards list={[0, 1, 2]} />

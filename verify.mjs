@@ -39,7 +39,17 @@ for (const url of routes) {
       /<button[^>]*id="service-picker"[^>]*aria-haspopup="dialog"/,
     );
   }
-  const links = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)];
+  if (url === "/") {
+    assert.match(html, /<video[^>]*src="\/ac-repair.mp4"/);
+    assert.ok(html.includes('poster="/ac-repair.webp"'));
+    const film = readFileSync("out/ac-repair.mp4");
+    assert.equal(film.toString("ascii", 4, 8), "ftyp");
+    assert.ok(
+      film.indexOf("moov") > 0 && film.indexOf("moov") < film.indexOf("mdat"),
+    );
+    assert.ok(readFileSync("out/ac-repair.vtt", "utf8").startsWith("WEBVTT"));
+  }
+  const links = [...html.matchAll(/(?:href|src|poster)="(\/[^"]+)"/g)];
   for (const [, link] of links) {
     const path = link.split("?")[0];
     assert.ok(
