@@ -1,16 +1,36 @@
-# Aqua-Nova
-## الصفحة الرئيسية
+# أكوا نوفا
 
-استخدم Node.js 22 أو 24 ثم شغّل `npm ci` و`npm run dev`. للبناء شغّل `npm run build` وانشر مجلد `out` من جذر النطاق.
+موقع عربي للشركة مبني بـ Next.js وTailwind CSS. كل صفحة لها عنوان مستقل، والهوية مبنية على نسختي الشعار في Logos. يحتفظ الموقع بتفضيل المظهر على الجهاز ويتبع إعداد النظام عند أول زيارة.
 
-غيّر بيانات التواصل في `app/content.js` بعد اعتمادها. اترك whatsapp فارغًا لإتاحة نسخ الطلب محليًا، أو أدخل رقم واتساب الرسمي بمفتاح الدولة وأرقام فقط لتفعيل فتح المحادثة. راجع العنوان ورقم العرض والمواعيد قبل التفعيل. الصور توضيحية مولّدة، والشعار مشتق من النسخة الشفافة في Logos.
+## التشغيل والتحقق
 
-## UI credits
+استخدم Node.js 22 أو 24. لتشغيل الموقع محليًا وتصدير الصفحات والتحقق من الروابط شغّل الأوامر التالية.
 
-Next.js static export, Tailwind CSS, Motion, GSAP ScrollTrigger and Lucide. Adaptations in app/ui.jsx use the following free component patterns, simplified for Arabic and reduced motion.
+```sh
+npm ci
+npm run dev
+# In another terminal, after stopping the dev server
+npm run build
+node verify.mjs
+```
 
-- [React Bits Blur Text](https://reactbits.dev/text-animations/blur-text)
-- [Aceternity UI Hover Border Gradient](https://ui.aceternity.com/components/hover-border-gradient)
-- [Magic UI Shimmer Button](https://magicui.design/docs/components/shimmer-button)
-- [Hover.dev Reveal Links](https://www.hover.dev/components/links)
-- [Shadcnblocks FAQ1](https://www.shadcnblocks.com/block/faq1)
+انشر محتويات مجلد out من جذر النطاق مع دعم index.html داخل كل مجلد. تستخدم الصفحات روابط عادية بما فيها روابط الخدمات الخمس تحت /services/، وصفحات /about/ و/faq/ و/contact/ والمعرض /studio/.
+
+## بيانات الشركة
+
+عدّل بيانات الاتصال في app/content.js. اترك whatsapp فارغًا لإتاحة نسخ الطلب محليًا، أو أدخل رقم واتساب الرسمي بمفتاح الدولة وأرقام فقط لتفعيل فتح المحادثة. راجع العنوان ورقم العرض والمواعيد قبل التفعيل. مفيش إرسال تلقائي أو تخزين لبيانات الطلب. الصور مولّدة والنماذج مرسومة للشرح، ولا تعبّر عن مخزون أو مواصفات بيع معتمدة.
+
+## Components and credits
+
+The free registry components below are integrated as local source or adapted to RTL layouts. See app/components, app/ui.jsx and THIRD-PARTY.md.
+
+- [React Bits](https://reactbits.dev/) — Magnet, SpotlightCard and word-based BlurText
+- [Aceternity UI](https://ui.aceternity.com/components) — 3D Card, Wavy Background and Hover Border Gradient
+- [Magic UI](https://magicui.design/docs/components) — Shimmer Button, Number Ticker and Marquee
+- [Hover.dev](https://www.hover.dev/) — Reveal Links and Spotlight Button patterns
+- [Shadcnblocks](https://www.shadcnblocks.com/) — Hero1, Feature1 and FAQ1 layouts with Radix Accordion
+- [Motion](https://motion.dev/) — title, product motion, interaction and transitions
+- [GSAP](https://gsap.com/) — ScrollTrigger for section entrances and photo parallax
+- Three.js — procedural product meshes with WebGL2 and a canvas software renderer for devices without WebGL2. Both share the same camera, controls and animated parts.
+
+Cairo and Sora are self-hosted via Fontsource. The header uses cropped viewports of the original transparent SVGs.
