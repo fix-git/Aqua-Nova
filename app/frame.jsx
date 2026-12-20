@@ -7,7 +7,6 @@ import {
   Headphones,
   Menu,
   ArrowUpLeft,
-  ArrowUp,
   ChevronDown,
   ChevronLeft,
   AirVent,
@@ -328,22 +327,6 @@ function Footer() {
           <span aria-hidden="true" dir="ltr">
             AQUA NOVA
           </span>
-          <button
-            onClick={() => {
-              window.scrollTo({
-                top: 0,
-                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "instant"
-                  : "smooth",
-              });
-              document
-                .querySelector("header .brand")
-                ?.focus({ preventScroll: true });
-            }}
-          >
-            للأعلى
-            <ArrowUp size={18} />
-          </button>
         </div>
       </div>
     </footer>

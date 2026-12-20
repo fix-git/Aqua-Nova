@@ -31,6 +31,14 @@ for (const url of routes) {
   const html = readFileSync("out" + url + "index.html", "utf8");
   assert.equal(html.match(/<h1\b/g)?.length, 1, url);
   assert.ok(html.includes('dir="rtl"'));
+  assert.ok(!html.includes("للأعلى"), url + " still shows the footer shortcut");
+  if (url === "/contact/") {
+    assert.ok(!html.includes("<select"));
+    assert.match(
+      html,
+      /<button[^>]*id="service-picker"[^>]*aria-haspopup="dialog"/,
+    );
+  }
   const links = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)];
   for (const [, link] of links) {
     const path = link.split("?")[0];
