@@ -41,8 +41,17 @@ for (const url of routes) {
     );
   }
   if (url === "/") {
-    assert.match(html, /<video[^>]*src="\/ac-repair.mp4"/);
-    assert.ok(html.includes('poster="/ac-repair.webp"'));
+    const player = html.match(/<video[^>]*>/)?.[0];
+    assert.ok(
+      player &&
+        !player.includes("controls") &&
+        player.toLowerCase().includes("playsinline"),
+    );
+    assert.ok(
+      html.includes('type="range"') &&
+        html.includes('aria-label="موضع الفيديو"'),
+    );
+    assert.ok(html.includes('src="/ac-repair.webp"'));
     const film = readFileSync("out/ac-repair.mp4");
     assert.equal(film.toString("ascii", 4, 8), "ftyp");
     assert.ok(

@@ -78,10 +78,12 @@ html[data-loading="next"] dialog[open]::backdrop {
   transform: scaleX(0.36);
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-loading] .skeletonLogo::after {
+  html[data-loading] .skeletonLogo::after,
+  .filmLoader .skeletonLogo::after {
     animation: logoSweep 1.48s ease-in-out infinite -0.42s;
   }
-  html[data-loading] .skeletonTrack::after {
+  html[data-loading] .skeletonTrack::after,
+  .filmLoader .skeletonTrack::after {
     animation: trackSweep 1.48s ease-in-out infinite -0.42s;
   }
 }

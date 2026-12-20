@@ -24,64 +24,249 @@
   font-weight: 760;
   margin-bottom: 10px;
 }
+
 .filmStage {
   grid-area: movie;
-  position: relative;
   align-self: center;
-  isolation: isolate;
-  aspect-ratio: 16/9;
-  width: 100%;
-  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #161617;
+  color: #fffcf5;
+  border-radius: 24px;
+  box-shadow:
+    0 12px 30px #130a0317,
+    inset 0 0 0 1px #ffffff18;
   overflow: hidden;
-  background: #141414;
-  box-shadow: 0 12px 30px #130a0317;
 }
-.filmStage video {
+.filmPicture {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  isolation: isolate;
+}
+.filmPicture video,
+.filmPoster,
+.filmPlay,
+.filmLoader {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+.filmPicture video::cue {
+  font:
+    500 85% "Cairo Variable",
+    sans-serif;
+}
 .filmPlay {
-  position: absolute;
-  inset: 0;
   display: flex;
   align-items: end;
-  justify-content: space-between;
-  padding: clamp(14px, 1.8vw, 26px);
-  background: linear-gradient(transparent 65%, #0b0b0b66);
-  color: #fffcf5;
+  justify-content: start;
+  padding: clamp(12px, 1.65vw, 24px);
 }
 .filmPlay:focus-visible {
   outline-offset: -5px;
-  border-radius: inherit;
 }
 .filmPlay span {
   display: inline-flex;
-  gap: 11px;
   align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
   font-size: 1rem;
   font-weight: 790;
-  padding: 12px 19px;
-  border-radius: 32px;
-  background: var(--orange);
   color: #141414;
+  background: var(--orange);
+  border-radius: 26px;
+  box-shadow: 0 3px 20px #0003;
   transition: transform 0.28s;
 }
 .filmPlay:hover span {
   transform: translateY(-3px);
 }
-.filmPlay bdi {
-  font:
-    550 0.9rem "Sora Variable",
-    sans-serif;
-  letter-spacing: 0.04em;
+.filmStage button:disabled {
+  cursor: wait;
 }
-.filmChapters {
+.filmLoader {
+  color: #fffcf5;
+  background: linear-gradient(120deg, #171718, #292725, #171718);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.filmLoader .skeletonLogo {
+  width: clamp(54px, 9vw, 88px);
+  mask-image: url(/mark-light.svg);
+  background: currentColor;
+}
+.filmLoader .skeletonTrack {
+  background: #fffcf536;
+  width: clamp(96px, 15vw, 150px);
+  margin: 0;
+}
+.filmControls {
+  padding: 0 13px 8px;
+  flex-shrink: 0;
+}
+.filmControls input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  height: 34px;
+  background: transparent;
+  touch-action: none;
+  --rail: linear-gradient(
+    to right,
+    var(--orange) 0 var(--played),
+    #ffffff38 var(--played) 100%
+  );
+}
+.filmControls input::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--rail);
+}
+.filmControls input::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--rail);
+}
+.filmControls input::-webkit-slider-thumb {
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-top: -5.5px;
+  box-shadow: 0 0 0 4px #f6821f32;
+}
+.filmControls input::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  background: var(--orange);
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 0 0 4px #f6821f32;
+}
+.filmToolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.filmToolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.filmToolbar button:hover,
+.filmToolbar button:focus-visible {
+  color: var(--orange);
+  background: #ffffff14;
+}
+.filmToolbar svg {
+  width: 21px;
+  height: 21px;
+}
+.filmToolbar button:first-child {
+  color: #141414;
+  background: var(--orange);
+}
+.filmTime {
+  font:
+    520 0.85rem "Sora Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #c7c5c3;
+  margin-inline: 6px auto;
+  white-space: nowrap;
+}
+.filmTime b {
+  color: #fffcf5;
+}
+html:has(.filmExpanded) {
+  overflow: hidden;
+}
+.filmStage:is(:fullscreen, .filmExpanded) {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  padding: max(0px, env(safe-area-inset-top)) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #111;
+}
+main:has(.filmExpanded) {
+  overflow: visible;
+}
+.filmStage:is(:fullscreen, .filmExpanded) .filmPicture {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.panel.filmSettings {
+  width: min(94%, 440px);
+  padding: 22px;
+}
+.rateTitle,
+.filmOption,
+.filmOption span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.rateTitle {
+  margin-block: 22px 12px;
+}
+.filmSettings .filmOption {
+  width: 100%;
+  min-height: 59px;
+  border-top: 1px solid var(--line);
+}
+.filmOption span {
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-inline-start: auto;
+  gap: 5px;
+}
+.filmOption[aria-pressed="true"] span,
+.filmOption:hover,
+.filmOption > svg,
+.rateTitle svg {
+  color: var(--accent);
+}
+.playRates {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 20px;
+}
+.playRates button {
+  font:
+    620 0.86rem "Sora Variable",
+    sans-serif;
+  background: var(--tint);
+  border-radius: 12px;
+  min-height: 44px;
+}
+.playRates button[aria-pressed="true"] {
+  background: var(--orange);
+  color: #141414;
+}
+.filmLinks {
   grid-area: chapters;
   align-self: start;
+}
+.filmChapters {
   display: flex;
   gap: 10px;
 }
@@ -122,5 +307,44 @@
   }
   .filmPlay svg {
     width: 17px;
+  }
+}
+
+@media (max-width: 620px) {
+  .filmControls {
+    padding: 0 9px 8px;
+  }
+  .filmToolbar {
+    gap: 0;
+  }
+  .filmToolbar button {
+    width: 41px;
+    height: 41px;
+  }
+  .filmToolbar svg {
+    width: 19px;
+    height: 19px;
+  }
+  .filmTime {
+    font-size: 0.76rem;
+    margin-inline-start: 3px;
+  }
+  .panel.filmSettings {
+    margin: auto auto 0;
+    border-radius: 25px 25px 0 0;
+    width: 100%;
+    padding: 18px 16px max(16px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 359px) {
+  .filmTime {
+    font-size: 0.69rem;
+  }
+  .filmToolbar button {
+    width: 38px;
+    height: 40px;
+  }
+  .playRates button {
+    font-size: 0.72rem;
   }
 }
