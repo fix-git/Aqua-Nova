@@ -81,6 +81,11 @@ function Viewer({ air, part, mode, change, select }) {
             setWide(false);
             fail(true);
           },
+          (picked) => {
+            spin(false);
+            select(picked);
+            change(state.current.mode === "focus" ? "split" : "focus");
+          },
         );
         setReady(true);
       })
@@ -176,6 +181,9 @@ function Viewer({ air, part, mode, change, select }) {
               </Control>
             </div>
           )}
+          {!wide && mode === "focus" && (
+            <p className="mobileDescription">{items[part][1]}</p>
+          )}
           {wide && (
             <label className="zoom">
               <span>التكبير</span>
@@ -225,7 +233,9 @@ function Viewer({ air, part, mode, change, select }) {
               ? "اسحب لتحريك الجزء المكبّر. أعد المنظور لرؤية الجهاز كاملًا."
               : wide && mode !== "whole"
                 ? items[part][1]
-                : "اسحب لتدوير النموذج أو استخدم أزرار التحكم"}
+                : mode === "focus"
+                  ? "اسحب للتدوير أو اضغط على الجزء للرجوع لكل المكوّنات"
+                  : "اسحب للتدوير أو اضغط على أي جزء لفحصه"}
           </p>
         </>
       )}

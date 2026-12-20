@@ -1,7 +1,7 @@
 import { softwareRenderer } from "./software.js";
 import * as THREE from "three";
 import { assembly } from "./scene.js";
-export function mount(container, air, state, onDrag, fail) {
+export function mount(container, air, state, onDrag, fail, onPick) {
   const scene = new THREE.Scene();
   const model = assembly(air);
   const { root } = model;
@@ -50,13 +50,20 @@ export function mount(container, air, state, onDrag, fail) {
     moving = entry.isIntersecting;
   });
   observer.observe(container);
+  let dragging = false;
   canvas.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
+    dragging = false;
     down = [e.clientX, e.clientY];
-    onDrag();
   };
   canvas.onpointermove = (e) => {
-    if (!down) return;
+    if (!down || !e.isPrimary) return;
+    if (!dragging) {
+      if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 7) return;
+      dragging = true;
+      onDrag();
+    }
     if (state.current.zoom > 1) {
       panX += (e.clientX - down[0]) / container.clientWidth;
       panY += (e.clientY - down[1]) / container.clientHeight;
@@ -71,8 +78,21 @@ export function mount(container, air, state, onDrag, fail) {
     );
     down = [e.clientX, e.clientY];
   };
-  canvas.onlostpointercapture = () => {
+  canvas.onpointerup = (e) => {
+    if (!down || !e.isPrimary) return;
+    const tap =
+      !dragging && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 7;
     down = null;
+    if (!tap || state.current.zoom > 1) return;
+    const rect = canvas.getBoundingClientRect();
+    const picked = model.pick(camera, {
+      x: (2 * (e.clientX - rect.left)) / rect.width - 1,
+      y: 1 - (2 * (e.clientY - rect.top)) / rect.height,
+    });
+    if (picked >= 0) onPick(picked);
+  };
+  canvas.onlostpointercapture = canvas.onpointercancel = (e) => {
+    if (e.isPrimary) down = null;
   };
   let dirty = true,
     prev = "";

@@ -1,6 +1,7 @@
 import "@fontsource-variable/cairo";
 import "@fontsource-variable/sora";
 import "./globals.css";
+import "./shell.css";
 import { Frame } from "./frame";
 
 export const metadata = {

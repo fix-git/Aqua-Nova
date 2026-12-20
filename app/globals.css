@@ -56,18 +56,6 @@ button {
   width: min(88%, 1280px);
   margin-inline: auto;
 }
-header {
-  height: var(--head);
-  position: sticky;
-  top: 0;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
-  z-index: 30;
-}
-header > .wrap {
-  height: 100%;
-}
 .brand {
   font-size: 1.55rem;
   font-weight: 850;
@@ -82,11 +70,6 @@ header > .wrap {
   letter-spacing: 0.155em;
   margin-top: 3px;
 }
-nav {
-  display: flex;
-  gap: clamp(20px, 2.4vw, 48px);
-  font-weight: 650;
-}
 .reveal {
   position: relative;
   overflow: hidden;
@@ -100,13 +83,8 @@ nav {
   inset: 0;
   color: var(--accent);
 }
-.reveal[aria-current],
-footer a:hover,
 .textlink {
   color: var(--accent);
-}
-.menu {
-  display: none;
 }
 .symbol {
   display: inline-grid;
@@ -136,14 +114,12 @@ footer a:hover,
   padding: 0 1.65rem;
   min-height: 56px;
 }
-.contact,
 .spot {
   background: var(--ink);
   color: var(--bg);
   min-height: 46px;
   padding: 0 1.35rem;
 }
-.contact:hover,
 .switcher button:hover {
   background: #f6821f;
   color: #141414;
@@ -534,8 +510,7 @@ p + p {
   letter-spacing: -0.05em;
 }
 .support,
-.feature,
-footer .wrap {
+.feature {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -583,18 +558,6 @@ footer .wrap {
   to {
     transform: translateX(calc(-100% - var(--gap)));
   }
-}
-footer {
-  border-top: 1px solid var(--line);
-}
-footer .wrap {
-  padding-block: 36px;
-  font-weight: 650;
-}
-.links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
 }
 .info,
 .question {
@@ -759,9 +722,6 @@ textarea {
   .hero h1 {
     font-size: 5.7vw;
   }
-  nav {
-    gap: 17px;
-  }
   .brand {
     font-size: 1.3rem;
   }
@@ -779,22 +739,6 @@ textarea {
   :root {
     --head: 74px;
   }
-  .menu {
-    display: block;
-  }
-  nav {
-    display: none;
-  }
-  nav.open {
-    display: grid;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--bg);
-    padding: 22px 6%;
-    box-shadow: 0 15px 24px #0002;
-  }
   .cards,
   .steps {
     gap: 16px;
@@ -810,8 +754,7 @@ textarea {
     padding-inline: 15px;
     font-size: 0.95rem;
   }
-  .support,
-  footer .wrap {
+  .support {
     flex-wrap: wrap;
   }
   .labgrid {
@@ -833,7 +776,7 @@ textarea {
     justify-content: center;
   }
   .hero h1 {
-    font-size: clamp(2.8rem, 9.3vw, 4.4rem);
+    font-size: clamp(min(12vw, 2.8rem), 9.3vw, 4.4rem);
     margin: 10px 0;
   }
   .art {
@@ -890,18 +833,6 @@ textarea {
   }
   .brand small {
     font-size: 0.52rem;
-  }
-  .contact {
-    font-size: 0.85rem;
-    min-height: 40px;
-    padding-inline: 14px;
-    gap: 7px;
-  }
-  header .symbol {
-    width: 38px;
-  }
-  header .gap-3 {
-    gap: 8px;
   }
   .kicker {
     font-size: 1rem;
@@ -979,18 +910,11 @@ textarea {
   .feature h1 {
     font-size: 2.2rem;
   }
-  .links {
-    gap: 12px;
-    font-size: 0.95rem;
-  }
 }
 @media (max-width: 385px) {
   .actions .pill {
     padding-inline: 10px;
     font-size: 0.8rem;
-  }
-  .contact svg {
-    display: none;
   }
   .brand img {
     width: 32px;
@@ -1050,12 +974,6 @@ textarea {
   }
   .brand small {
     font-size: 0.47rem;
-  }
-  .contact {
-    padding-inline: 10px;
-  }
-  .symbol.mode {
-    width: 33px;
   }
 }
 html {

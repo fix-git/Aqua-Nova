@@ -45,6 +45,28 @@ for (const air of [true, false]) {
       }
     }
   }
+  // Each focus view must hit the selected group, including cutaway layers.
+  for (let part = 0; part < 5; part++) {
+    camera.aspect = 1;
+    camera.updateProjectionMatrix();
+    model.update(camera, {
+      part,
+      mode: "focus",
+      yaw: -0.31,
+      pitch: 0.16,
+      expanded: 0,
+    });
+    camera.updateMatrixWorld();
+    model.root.updateMatrixWorld();
+    assert.equal(model.pick(camera, { x: 0.99, y: 0.99 }), -1);
+    let hit = -1;
+    for (let i = 0; i < 9 && hit === -1; i++)
+      hit = model.pick(camera, {
+        x: ((i % 3) - 1) * 0.18,
+        y: (Math.floor(i / 3) - 1) * 0.18,
+      });
+    assert.equal(hit, part);
+  }
   model.dispose();
 }
 console.log("Verified " + frames + " camera positions for both devices.");

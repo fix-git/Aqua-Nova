@@ -184,7 +184,15 @@ body:has(.viewer.wide) main {
 .lab .viewer.wide p {
   max-width: 720px;
 }
+.mobileDescription {
+  display: none;
+}
 @media (max-width: 820px) {
+  .lab .viewer p.mobileDescription {
+    display: block;
+    margin: 0 6px 12px;
+    color: var(--ink);
+  }
   .lab {
     padding-block: 22px 40px;
   }

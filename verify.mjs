@@ -1,5 +1,21 @@
 import { readFileSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
+import { topics, requestDetails } from "./app/guidance.js";
+import { slugs } from "./app/content.js";
+const keys = new Set(),
+  destinations = new Set();
+for (const topic of topics) {
+  for (const [key, , slug, message] of topic.needs) {
+    assert.ok(!keys.has(key) && message && slugs.includes(slug));
+    keys.add(key);
+    destinations.add(slug);
+    assert.equal(requestDetails(slug, key), message);
+    assert.equal(requestDetails("unknown", key), "");
+    assert.equal(requestDetails(slug, "unknown"), "");
+  }
+}
+assert.deepEqual(destinations, new Set(slugs));
+console.log("Verified " + keys.size + " guided request paths.");
 const routes = [
   "/",
   "/services/",
