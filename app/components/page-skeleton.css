@@ -1,0 +1,108 @@
+.pageSkeleton {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 200;
+  pointer-events: none;
+  background: var(--bg);
+  color: var(--ink);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.42s cubic-bezier(0.5, 0, 0.7, 1),
+    visibility 0s 0.42s;
+}
+html[data-loading] .pageSkeleton {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+html[data-loading="next"] dialog[open] {
+  visibility: hidden;
+}
+html[data-loading="next"] dialog[open]::backdrop {
+  background: none;
+  backdrop-filter: none;
+}
+.skeletonBrand {
+  display: grid;
+  justify-items: center;
+  width: clamp(146px, 18vw, 180px);
+  gap: 19px;
+}
+.skeletonLogo {
+  position: relative;
+  width: 59%;
+  aspect-ratio: 380 / 236;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  background: var(--ink);
+}
+.skeletonLogo::after,
+.skeletonTrack::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 11%,
+    var(--orange) 44%,
+    #ffb367 53%,
+    transparent 85%
+  );
+  transform: translateX(-104%);
+}
+.skeletonBrand span {
+  font:
+    650 clamp(0.87rem, 1.4vw, 1.04rem) "Sora Variable",
+    sans-serif;
+  letter-spacing: 0.21em;
+  padding-inline-start: 0.21em;
+}
+.skeletonTrack {
+  width: 100%;
+  height: 3px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  background: var(--line);
+  margin-top: 5px;
+}
+.skeletonTrack::after {
+  background: var(--orange);
+  border-radius: inherit;
+  transform: scaleX(0.36);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-loading] .skeletonLogo::after {
+    animation: logoSweep 1.48s ease-in-out infinite -0.42s;
+  }
+  html[data-loading] .skeletonTrack::after {
+    animation: trackSweep 1.48s ease-in-out infinite -0.42s;
+  }
+}
+@keyframes logoSweep {
+  0% {
+    transform: translateX(-104%);
+  }
+  78%,
+  100% {
+    transform: translateX(104%);
+  }
+}
+@keyframes trackSweep {
+  0% {
+    transform: translateX(-75%) scaleX(0.24);
+  }
+  46% {
+    transform: translateX(0) scaleX(0.58);
+  }
+  88%,
+  100% {
+    transform: translateX(75%) scaleX(0.24);
+  }
+}

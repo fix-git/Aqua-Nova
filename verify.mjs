@@ -27,6 +27,7 @@ const routes = [
     (s) => "/services/" + s + "/",
   ),
 ];
+const mark = readFileSync("public/mark-dark.svg", "base64");
 for (const url of routes) {
   const html = readFileSync("out" + url + "index.html", "utf8");
   assert.equal(html.match(/<h1\b/g)?.length, 1, url);
@@ -49,6 +50,15 @@ for (const url of routes) {
     );
     assert.ok(readFileSync("out/ac-repair.vtt", "utf8").startsWith("WEBVTT"));
   }
+  const loader = html.indexOf('class="pageSkeleton"');
+  assert.ok(
+    loader >= 0 && loader < html.indexOf("<main"),
+    url + " missing early loading screen",
+  );
+  assert.ok(
+    html.slice(loader, html.indexOf("<main")).includes(mark),
+    url + " missing inline logo",
+  );
   const links = [...html.matchAll(/(?:href|src|poster)="(\/[^"]+)"/g)];
   for (const [, link] of links) {
     const path = link.split("?")[0];
