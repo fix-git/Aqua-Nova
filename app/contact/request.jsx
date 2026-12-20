@@ -9,12 +9,15 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { contact, services, slugs } from "../content";
+import { requestDetails } from "../guidance";
 import { ShimmerButton } from "../ui";
 export default function Request() {
   const [index, select] = useState(0);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const value = new URLSearchParams(location.search).get("service");
+    const params = new URLSearchParams(location.search);
+    const value = params.get("service");
+    setDetails(requestDetails(value, params.get("need")));
     select(Math.max(0, slugs.indexOf(value)));
     setReady(true);
   }, []);
@@ -83,7 +86,14 @@ export default function Request() {
           <span className="relative block">
             <select
               value={index}
-              onChange={(e) => select(Number(e.target.value))}
+              onChange={(e) => {
+                const params = new URLSearchParams(location.search);
+                if (
+                  details === requestDetails(slugs[index], params.get("need"))
+                )
+                  setDetails("");
+                select(Number(e.target.value));
+              }}
             >
               {services.map(([title], i) => (
                 <option key={title} value={i}>

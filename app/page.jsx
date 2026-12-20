@@ -1,4 +1,5 @@
-import { Layers, Box, Wrench } from "lucide-react";
+import { GuideButton } from "./guide";
+import { Box, Wrench } from "lucide-react";
 import { ShimmerButton, BlurText } from "./ui";
 import {
   HeroArt,
@@ -26,10 +27,7 @@ export default function Home() {
             الجهاز المناسب لبيتك وشغلك، وبتتولى التركيب والصيانة.
           </p>
           <div className="actions">
-            <ShimmerButton href="/services/">
-              <Layers size={20} />
-              استكشف خدماتنا
-            </ShimmerButton>
+            <GuideButton />
             <SpotlightLink href="/studio/">
               <Box size={21} />
               المعرض التفاعلي

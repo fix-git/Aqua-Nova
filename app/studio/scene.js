@@ -1,4 +1,4 @@
-import { Vector3, Box3, MathUtils } from "three";
+import { Vector3, Box3, MathUtils, Raycaster } from "three";
 import { filter } from "./filter.js";
 import { indoorUnit } from "./air.js";
 
@@ -75,6 +75,16 @@ export function assembly(air) {
     }
     camera.position.z = distance;
   }
+  // Only test the visible layer of each part. Raycaster also hits hidden meshes.
+  const ray = new Raycaster();
+  function pick(camera, point) {
+    ray.setFromCamera(point, camera);
+    const meshes = groups
+      .filter((g) => g.visible)
+      .flatMap((g) => g.children.filter((m) => m.visible));
+    const hit = ray.intersectObjects(meshes, false)[0];
+    return hit ? groups.indexOf(hit.object.parent) : -1;
+  }
   function dispose() {
     root.traverse((o) => {
       if (o.isMesh) {
@@ -83,5 +93,5 @@ export function assembly(air) {
       }
     });
   }
-  return { root, groups, update, dispose };
+  return { root, groups, update, pick, dispose };
 }
