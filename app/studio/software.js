@@ -69,10 +69,11 @@ export function softwareRenderer(canvas) {
       v[j + 2] = z;
       const { x: nx, y: ny, z: nz } = normal;
       v[j + 3] =
-        0.54 +
-        0.48 * Math.max(0, nx * 0.45 + ny * 0.72 + nz * 0.52) +
+        0.49 +
+        0.54 * Math.max(0, nx * 0.45 + ny * 0.72 + nz * 0.52) +
         0.24 * Math.max(0, -nx * 0.9 + ny * 0.35 + nz * 0.1) +
-        0.26 * Math.pow(Math.max(0, nx * 0.26 + ny * 0.41 + nz * 0.87), 32);
+        0.29 * Math.pow(Math.max(0, nx * 0.26 + ny * 0.41 + nz * 0.87), 32) +
+        0.17 * Math.pow(1 - Math.max(0, nz), 4);
     }
     const col = material.color.getHex(),
       heat = material.emissive.r * material.emissiveIntensity;
@@ -97,9 +98,8 @@ export function softwareRenderer(canvas) {
     domElement: canvas,
     software: true,
     setSize(width, height) {
-      const scale = Math.min(1.5, 850 / width);
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
+      const scale = Math.min(2, 1060 / width, 1100 / height);
+
       w = canvas.width = Math.round(width * scale);
       h = canvas.height = Math.round(height * scale);
       pixels = ctx.createImageData(w, h);
@@ -117,7 +117,7 @@ export function softwareRenderer(canvas) {
         camera.matrixWorldInverse,
       );
       const transparent = [];
-      scene.traverse((obj) => {
+      scene.traverseVisible((obj) => {
         if (!obj.isMesh) return;
         if (obj.material.transparent) transparent.push(obj);
         else paint(obj);
