@@ -34,3 +34,13 @@ The free registry components below are integrated as local source or adapted to 
 - Three.js — procedural product meshes with WebGL2 and a canvas software renderer for devices without WebGL2. Both share the same camera, controls and animated parts.
 
 Cairo and Sora are self-hosted via Fontsource. The header uses cropped viewports of the original transparent SVGs.
+
+## المعرض التفاعلي
+
+تعرض صفحة `/studio/?model=air` الوحدة الداخلية لتكييف سبليت، وتعرض `/studio/?model=water` مجموعة ترشيح بخمس مراحل. اختَر التفكيك لرؤية مجموعات الأجزاء أو «جزء مكبّر» لفحص مجموعة واحدة. وضع ملء الشاشة يتيح التكبير حتى ٣× والسحب لتحريك المشهد. إعادة المنظور تعيد ضبط التكبير والزاوية.
+
+النماذج مرسومة برمجيًا للتعريف بالمكونات ووظائفها. لا تحدد أبعادًا هندسية أو مواصفات توريد أو خطوات فك أو تركيب. يعرض وضع الجزء المكبّر مقطعًا تمثيليًا داخل وحدة التناضح العكسي وفلتر الكربون النهائي. الألوان ومسارات الخراطيم وتوزيع التوصيلات تقريبية.
+
+راجعنا وظائف المراحل في [شرح APEC](https://www.apecwater.com/products/roes-50) ووظائف الوحدة الداخلية في [شرح Daikin](https://www.daikin.com/air/daikin_techknowledge/learning/air_conditioning_technology/article2).
+
+شغّل `node verify-studio.mjs` باستخدام Node.js 24 لفحص إسقاط حدود النماذج عبر نسب عرض وزوايا متعددة في وضع التكبير الافتراضي. عند اختبار الهاتف، بدّل الجهاز وتحقق من ظهور الأزرار بعد تغيير الاتجاه وفتح المعاينة الموسعة وإغلاقها.

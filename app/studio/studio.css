@@ -1,0 +1,329 @@
+.lab {
+  padding-block: 36px 50px;
+}
+.lab h1 {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+}
+.labgrid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 70px);
+  align-items: start;
+  scroll-margin-top: 12px;
+}
+.labgrid > *,
+.lab .viewer,
+.lab .stage {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+.lab .viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #efdac5, transparent 69%), var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 16px 0 17px;
+  position: sticky;
+  top: calc(var(--head) + 10px);
+}
+[data-mode="dark"] .lab .viewer {
+  background:
+    radial-gradient(ellipse at 50% 40%, #45392c, transparent 71%), #202020;
+}
+.modes {
+  display: flex;
+  justify-content: center;
+  max-width: 96%;
+  border-radius: 32px;
+  background: var(--bg);
+  padding: 4px;
+  gap: 2px;
+}
+.modes button {
+  min-height: 41px;
+  padding: 5px clamp(8px, 1.35vw, 22px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 720;
+  line-height: 1.55;
+  border-radius: 26px;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--ink);
+}
+.modes button:hover:not([aria-pressed="true"]) {
+  color: var(--accent);
+}
+.lab .stage {
+  flex: none;
+  position: relative;
+  contain: strict;
+  height: clamp(292px, min(36vw, 51svh), 500px);
+  touch-action: pan-y pinch-zoom;
+}
+.lab .stage canvas,
+.lab .stage img {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  max-width: none;
+}
+.lab .stage img {
+  padding: 7%;
+}
+.lab .viewer-controls {
+  width: 100%;
+  gap: 10px;
+  padding: 2px 6px;
+}
+.viewer-controls .symbol {
+  flex: 0 1 44px;
+  min-width: 0;
+  max-width: 44px;
+}
+.viewer-controls .symbol[aria-pressed="true"] {
+  background: var(--orange);
+  color: #141414;
+}
+.lab .viewer p {
+  padding: 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.lab .part-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(94%, 390px);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.part-stepper .symbol {
+  width: 38px;
+  flex-shrink: 0;
+  background: transparent;
+}
+.part-stepper strong {
+  font-size: 1rem;
+}
+.lab .parts {
+  margin-top: 10px;
+}
+.lab .parts button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 1.09rem;
+  gap: 6px;
+}
+.lab .parts p,
+.explanation > p {
+  font-size: 1rem;
+  line-height: 1.85;
+  padding-bottom: 0;
+}
+.lab .parts .inspect {
+  font-size: 0.94rem;
+  justify-content: start;
+  padding: 9px 0 14px;
+  color: var(--accent);
+}
+.lab .actions {
+  gap: 26px;
+  justify-content: start;
+  margin-top: 22px;
+}
+.lab .note {
+  margin-top: 32px;
+}
+.lab .explanation h2 {
+  font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+}
+.lab .explanation h2 + p {
+  margin-top: 6px;
+}
+body:has(.viewer.wide) {
+  overflow: hidden;
+}
+body:has(.viewer.wide) header {
+  visibility: hidden;
+}
+body:has(.viewer.wide) main {
+  overflow: visible;
+}
+.lab .viewer.wide {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  height: 100dvh;
+  border-radius: 0;
+  padding: max(10px, env(safe-area-inset-top)) 0
+    max(12px, env(safe-area-inset-bottom));
+}
+.lab .viewer.wide .stage {
+  height: 0;
+  min-height: 0;
+  flex: 1;
+}
+.viewer.wide canvas {
+  touch-action: none !important;
+}
+.lab .viewer.wide p {
+  max-width: 720px;
+}
+@media (max-width: 820px) {
+  .lab {
+    padding-block: 22px 40px;
+  }
+  .lab .support {
+    justify-content: center;
+    gap: 14px;
+  }
+  .lab h1 {
+    font-size: clamp(1.75rem, 7.5vw, 2.1rem);
+    text-align: center;
+  }
+  .lab .switcher button {
+    padding: 8px 19px;
+  }
+  .lab .switcher {
+    gap: 4px;
+    padding: 4px;
+  }
+  .lab .labgrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+    gap: 26px;
+  }
+  .lab .viewer:not(.wide) {
+    position: relative;
+    top: 0;
+  }
+  .lab .stage {
+    height: clamp(224px, min(82vw, 41svh), 425px);
+  }
+  .lab .part-stepper {
+    margin-bottom: 7px;
+  }
+  .lab .viewer {
+    padding: 11px 0 13px;
+    border-radius: 21px;
+  }
+  .lab .viewer p {
+    margin-top: 8px;
+    font-size: 0.86rem;
+  }
+  .lab .viewer-controls {
+    gap: 8px;
+  }
+  .lab .note {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 470px) {
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 94%;
+  }
+  .modes button {
+    font-size: 0.875rem;
+    gap: 4px;
+    padding-inline: 3px;
+    white-space: nowrap;
+  }
+  .modes svg {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .lab .viewer.wide p {
+    display: none;
+  }
+  .lab .viewer.wide {
+    padding: 3px 0;
+  }
+  .lab .viewer.wide .part-stepper {
+    position: absolute;
+    inset-inline-start: 10px;
+    bottom: 0;
+    width: 31%;
+  }
+  .lab .viewer.wide .part-stepper strong {
+    font-size: 0.75rem;
+  }
+  .lab .viewer.wide .viewer-controls {
+    justify-content: flex-end;
+    padding: 2px 14px;
+  }
+  .lab .viewer:not(.wide) {
+    position: relative;
+    top: 0;
+  }
+}
+/* Don't let the main navigation cover the title at intermediate scroll positions. */
+body:has(.lab) header {
+  position: relative;
+}
+html:has(.lab) {
+  scroll-padding-top: 0;
+}
+.lab .viewer:not(.wide) {
+  top: 10px;
+}
+@media (max-width: 820px), (max-height: 520px) {
+  .lab .viewer:not(.wide) {
+    top: 0;
+  }
+}
+.zoom {
+  width: min(90%, 315px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 12px;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.zoom input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--orange);
+  height: 30px;
+}
+.zoom output {
+  min-width: 3em;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-height: 520px) and (min-width: 630px) {
+  .lab .viewer.wide .zoom {
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 3px;
+    width: 19%;
+    gap: 3px;
+    z-index: 2;
+  }
+  .zoom span {
+    display: none;
+  }
+  .lab .viewer.wide .modes {
+    width: 53%;
+  }
+  .viewer.wide .modes svg {
+    display: none;
+  }
+}
