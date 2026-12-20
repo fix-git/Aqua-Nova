@@ -68,7 +68,12 @@ export function Panel({ children, name, close, className }) {
     >
       <div className="panelTop">
         <strong>{name}</strong>
-        <button className="symbol" aria-label="إغلاق" onClick={close}>
+        <button
+          type="button"
+          className="symbol"
+          aria-label="إغلاق"
+          onClick={close}
+        >
           <X />
         </button>
       </div>

@@ -1,0 +1,139 @@
+form .serviceField,
+.pickerChoices button {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  gap: 12px;
+  font-weight: 730;
+}
+form .serviceField {
+  padding: 8px 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.serviceField:hover,
+.serviceField[aria-expanded="true"] {
+  border-color: var(--orange);
+}
+.serviceField svg,
+.choiceMark {
+  margin-inline-start: auto;
+  flex: none;
+}
+.serviceField svg {
+  color: var(--accent);
+}
+.serviceField .crop,
+.pickerChoices .crop {
+  width: 36px;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 9px;
+}
+.serviceField .photo,
+.pickerChoices .photo {
+  inset: -5% 0;
+}
+.panel.picker {
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 70px #0003;
+}
+.panel.picker[open] {
+  display: flex;
+  flex-direction: column;
+}
+.picker .panelTop {
+  padding: 18px 22px 14px;
+  flex: none;
+}
+.picker .panelTop strong {
+  font-size: 1.35rem;
+}
+.pickerChoices {
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 7px 22px max(22px, env(safe-area-inset-bottom));
+}
+.pickerChoices button {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  scroll-margin-block: 8px;
+}
+.pickerChoices button:hover {
+  background: var(--tint);
+}
+.pickerChoices button[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 11%, transparent);
+}
+.pickerChoices .crop {
+  width: 54px;
+  border-radius: 12px;
+}
+.pickerChoices small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-weight: 560;
+  margin-top: 3px;
+}
+.choiceMark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+[aria-pressed="true"] .choiceMark {
+  background: var(--orange);
+  color: #141414;
+  border-color: transparent;
+}
+@media (max-width: 620px) {
+  .panel.picker {
+    width: 100%;
+    margin: auto auto 0;
+    border-radius: 26px 26px 0 0;
+    max-height: min(94dvh, 640px);
+  }
+  .panel.picker[open] {
+    animation: openPicker 0.27s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .picker .panelTop {
+    padding: 14px 16px 8px;
+  }
+  .pickerChoices {
+    padding-inline: 14px;
+  }
+  .pickerChoices button {
+    padding: 9px;
+    gap: 10px;
+  }
+  .pickerChoices .crop {
+    width: 46px;
+  }
+  .pickerChoices small {
+    font-size: 0.81rem;
+  }
+}
+@media (max-width: 359px), (max-height: 550px) {
+  .pickerChoices small {
+    display: none;
+  }
+  .pickerChoices .crop {
+    width: 36px;
+  }
+}
+@keyframes openPicker {
+  from {
+    transform: translateY(100%);
+  }
+}

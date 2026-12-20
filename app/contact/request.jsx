@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   Copy,
   MessageCircle,
@@ -7,10 +7,86 @@ import {
   Phone,
   Clock3,
   ChevronDown,
+  Check,
 } from "lucide-react";
 import { contact, services, slugs } from "../content";
 import { requestDetails } from "../guidance";
+import { Panel } from "../guide";
+import { Photo } from "../components/visuals";
+import "./picker.css";
 import { ShimmerButton } from "../ui";
+
+function ServicePicker({ index, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const selected = useRef(null);
+  useEffect(() => {
+    if (open) selected.current?.focus();
+  }, [open]);
+  function navigate(event) {
+    const options = event.currentTarget.children;
+    const position = Array.from(options).indexOf(event.target);
+    const targets = {
+      ArrowDown: (position + 1) % options.length,
+      ArrowUp: (position + options.length - 1) % options.length,
+      Home: 0,
+      End: options.length - 1,
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    options[targets[event.key]].focus();
+  }
+  return (
+    <div>
+      <label htmlFor="service-picker" id="service-label">
+        الخدمة
+      </label>
+      <button
+        id="service-picker"
+        type="button"
+        className="serviceField"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-labelledby="service-label service-value"
+        onClick={() => setOpen(true)}
+      >
+        <Photo index={index} />
+        <span id="service-value">{services[index][0]}</span>
+        <ChevronDown size={18} />
+      </button>
+      {open && (
+        <Panel
+          name="اختار الخدمة"
+          className="picker"
+          close={() => setOpen(false)}
+        >
+          <div className="pickerChoices" onKeyDown={navigate}>
+            {services.map(([title, subtitle], i) => (
+              <button
+                key={slugs[i]}
+                type="button"
+                aria-pressed={i === index}
+                ref={i === index ? selected : null}
+                onClick={() => {
+                  onSelect(i);
+                  setOpen(false);
+                }}
+              >
+                <Photo index={i} />
+                <span>
+                  {title}
+                  <small>{subtitle}</small>
+                </span>
+                <span className="choiceMark" aria-hidden="true">
+                  {i === index && <Check size={15} strokeWidth={3} />}
+                </span>
+              </button>
+            ))}
+          </div>
+        </Panel>
+      )}
+    </div>
+  );
+}
 export default function Request() {
   const [index, select] = useState(0);
   const [ready, setReady] = useState(false);
@@ -81,32 +157,16 @@ export default function Request() {
         onChange={() => setStatus("")}
       >
         <h2>طلب خدمة</h2>
-        <label>
-          الخدمة
-          <span className="relative block">
-            <select
-              value={index}
-              onChange={(e) => {
-                const params = new URLSearchParams(location.search);
-                if (
-                  details === requestDetails(slugs[index], params.get("need"))
-                )
-                  setDetails("");
-                select(Number(e.target.value));
-              }}
-            >
-              {services.map(([title], i) => (
-                <option key={title} value={i}>
-                  {title}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="absolute left-3 top-4 pointer-events-none"
-              size={18}
-            />
-          </span>
-        </label>
+        <ServicePicker
+          index={index}
+          onSelect={(next) => {
+            if (next === index) return;
+            const need = new URLSearchParams(location.search).get("need");
+            if (details === requestDetails(slugs[index], need)) setDetails("");
+            setStatus("");
+            select(next);
+          }}
+        />
         <label>
           المنطقة
           <input

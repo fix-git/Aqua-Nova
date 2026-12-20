@@ -456,19 +456,6 @@ html:has(.panel[open]) {
   letter-spacing: 0.42em;
   color: #ffffff60;
 }
-.baseLine button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border-radius: 50px;
-  border: 1px solid #ffffff38;
-  padding: 9px 16px;
-  font-weight: 650;
-}
-.baseLine button:hover {
-  border-color: var(--orange);
-  color: var(--orange);
-}
 @media (max-width: 1120px) {
   .mastBar {
     width: 96%;
@@ -567,6 +554,9 @@ html:has(.panel[open]) {
   .footList a {
     font-size: 0.95rem;
     min-height: 40px;
+  }
+  .baseLine {
+    justify-content: center;
   }
   .baseLine span {
     display: none;
