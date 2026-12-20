@@ -1,0 +1,126 @@
+.repairFilm {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.42fr);
+  grid-template-areas: "intro movie" "chapters movie";
+  align-items: end;
+  column-gap: clamp(28px, 5vw, 86px);
+  row-gap: 26px;
+  margin-top: clamp(54px, 6.8vw, 100px);
+}
+.filmIntro {
+  grid-area: intro;
+}
+.filmIntro h2 {
+  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+}
+.filmIntro p {
+  font-size: clamp(1rem, 1.28vw, 1.12rem);
+}
+.filmLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-weight: 760;
+  margin-bottom: 10px;
+}
+.filmStage {
+  grid-area: movie;
+  position: relative;
+  align-self: center;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #141414;
+  box-shadow: 0 12px 30px #130a0317;
+}
+.filmStage video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.filmPlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: clamp(14px, 1.8vw, 26px);
+  background: linear-gradient(transparent 65%, #0b0b0b66);
+  color: #fffcf5;
+}
+.filmPlay:focus-visible {
+  outline-offset: -5px;
+  border-radius: inherit;
+}
+.filmPlay span {
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 790;
+  padding: 12px 19px;
+  border-radius: 32px;
+  background: var(--orange);
+  color: #141414;
+  transition: transform 0.28s;
+}
+.filmPlay:hover span {
+  transform: translateY(-3px);
+}
+.filmPlay bdi {
+  font:
+    550 0.9rem "Sora Variable",
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.filmChapters {
+  grid-area: chapters;
+  align-self: start;
+  display: flex;
+  gap: 10px;
+}
+.filmChapters button {
+  flex: 1;
+  display: grid;
+  min-height: 60px;
+  text-align: right;
+  gap: 5px;
+  border-top: 2px solid var(--line);
+  padding: 10px 0 2px;
+  font-weight: 750;
+}
+.filmChapters bdi {
+  font:
+    550 0.8rem "Sora Variable",
+    sans-serif;
+  color: var(--muted);
+}
+.filmChapters button:hover,
+.filmChapters [aria-current] {
+  color: var(--accent);
+  border-color: var(--orange);
+}
+@media (max-width: 900px) {
+  .repairFilm {
+    grid-template-columns: 1fr;
+    grid-template-areas: "intro" "movie" "chapters";
+    row-gap: 19px;
+  }
+  .filmStage {
+    border-radius: 19px;
+  }
+  .filmPlay span {
+    padding: 9px 13px;
+    font-size: 0.88rem;
+    gap: 7px;
+  }
+  .filmPlay svg {
+    width: 17px;
+  }
+}
